@@ -162,6 +162,9 @@
   // dans la boîte liée à cette clé. La clé est faite pour être visible ici, ce n'est pas un mot de passe.
   // Tant qu'elle est vide, l'inscription part depuis la messagerie du coureur.
   const KEY_MAIL = "4b4bd3de-8b0d-4615-b440-3f0c4051ff4f";
+  // SHEET_URL : adresse du script Google (elle finit par /exec) qui ajoute une ligne par coureur dans le Google Sheet privé
+  // et envoie la confirmation au coureur. Vide = pas de tableau, seulement l'e-mail ci-dessus.
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbzuPSlu148VIybg6ujejLXFHf-YKIyj_6yj1kjERiXa3_bq7HvahgRWCm9CftSfGnJ-Gg/exec";
   // Liens de paiement : les articles de la boutique SumUp (24hneufchateau.sumupstore.com), une adresse https par formule.
   // EARLY = tarif early bird (59 € par coureur), FULL = tarif normal (79 € par coureur).
   const EARLY = {
@@ -389,9 +392,12 @@
     const btn = $("send"), label = btn.textContent;
     btn.disabled = true; btn.textContent = "Envoi en cours…";
     try {
+      // Tableau privé : l'envoi part sans attendre de réponse lisible, l'e-mail ci-dessous sert de filet
+      const sheet = SHEET_URL ? fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) }).catch(() => {}) : null;
       const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mailData(d)) });
       const out = await res.json();
       if (!res.ok || !out.success) throw new Error(out.message);
+      await Promise.race([sheet, new Promise((r) => setTimeout(r, 6000))]);
       sent = true; clearTimeout(t); store.clear();
       showDone(d, false);
     } catch {
