@@ -53,7 +53,7 @@
     </div>
     <ol class="steps">
       <li><b>Choisis ta formule</b> et remplis les infos de chaque coureur.</li>
-      <li><b>Paie en ligne</b>, par carte ou Bancontact.</li>
+      <li><b>Paie en ligne</b> par carte, sur notre page sécurisée SumUp.</li>
       <li><b>Ton inscription est validée</b> dès réception du paiement.</li>
     </ol>
   </div>
@@ -147,9 +147,14 @@
   // dans la boîte liée à cette clé. La clé est faite pour être visible ici, ce n'est pas un mot de passe.
   // Tant qu'elle est vide, l'inscription part depuis la messagerie du coureur.
   const KEY_MAIL = "";
-  // Liens de paiement (SumUp ou autre), une adresse https par formule.
+  // Liens de paiement : les articles de la boutique SumUp (24hneufchateau.sumupstore.com), une adresse https par formule.
   // EARLY = tarif early bird (59 € par coureur), FULL = tarif normal (79 € par coureur).
-  const EARLY = { solo: "", duo: "", equipe4: "", equipe8: "" };
+  const EARLY = {
+    solo: "https://24hneufchateau.sumupstore.com/product/inscription-solo-24h-velo-de-neufchateau-2027",
+    duo: "https://24hneufchateau.sumupstore.com/product/inscription-duo-24h-velo-de-neufchateau-2027",
+    equipe4: "https://24hneufchateau.sumupstore.com/product/inscription-equipe-de-4-24h-velo-de-neufchateau-2027",
+    equipe8: "https://24hneufchateau.sumupstore.com/product/inscription-equipe-de-8-24h-velo-de-neufchateau-2027",
+  };
   const FULL = { solo: "", duo: "", equipe4: "", equipe8: "" };
   const MAIL = "clement.thillen@gmail.com";
   const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
@@ -301,17 +306,19 @@
     const pay = (ebOver ? FULL : EARLY)[formule()], hasPay = /^https:\/\/[a-z0-9.-]+\//i.test(pay);
     $("doneKicker").textContent = "Référence " + d.reference;
     if (byMail) {
-      $("doneTitle").textContent = "Plus qu'à envoyer l'e-mail";
-      $("doneText").textContent = "Ton inscription est prête dans ta messagerie : envoie l'e-mail tel quel pour la valider. On te répond avec le lien de paiement.";
+      $("doneTitle").textContent = hasPay ? "Envoie l'e-mail, puis paie" : "Plus qu'à envoyer l'e-mail";
+      $("doneText").textContent = "Ton inscription est prête dans ta messagerie : envoie l'e-mail tel quel. " + (hasPay
+        ? "Règle ensuite ton inscription ci-dessous, en indiquant ta référence " + d.reference + " dans le message au commerçant. Elle est validée dès réception du paiement."
+        : "On te répond avec le lien de paiement.");
       $("recap").value = recapText(d);
     } else {
       $("doneTitle").textContent = hasPay ? "Dernière étape : le paiement" : "Inscription enregistrée";
       $("doneText").textContent = hasPay
-        ? "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". Ton inscription est validée dès réception du paiement. Garde ta référence."
+        ? "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". Ton inscription est validée dès réception du paiement. Indique ta référence " + d.reference + " dans le message au commerçant."
         : "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". On t'envoie le lien de paiement par e-mail. Garde ta référence.";
     }
     $("doneMail").hidden = !byMail;
-    $("donePay").hidden = byMail || !hasPay;
+    $("donePay").hidden = !hasPay;
     if (hasPay) { $("payLink").href = pay; $("payLink").textContent = "Payer " + euro(d.montant); }
     form.hidden = true; $("done").hidden = false; $("done").focus(); $("done").scrollIntoView({ block: "start" });
   };
