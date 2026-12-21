@@ -90,7 +90,7 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .bar { display: flex; align-items: center; gap: 20px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; font-weight: 900; font-stretch: 70%; font-size: 22px; line-height: 1; text-transform: uppercase; }
 .brand img { border-radius: 10px; }
-.brand small { display: block; margin-top: 3px; font-size: 11px; font-weight: 800; font-stretch: 100%; letter-spacing: .14em; color: var(--y); }
+.brand small { display: block; margin-top: 3px; font-size: 12px; font-weight: 800; font-stretch: 100%; letter-spacing: .14em; color: var(--y); }
 #nav { display: flex; gap: 2px; }
 #nav a { position: relative; padding: 10px 12px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 8px; transition: color .15s; }
 #nav a:hover, #nav a[aria-current], #nav a.nav-gift { color: var(--y); }
@@ -155,7 +155,7 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .facts-grid > div:first-child { border-left: 0; padding-left: 0; }
 .facts-grid > div > span { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .facts b { font-size: clamp(21px, 2.2vw, 30px); font-weight: 900; font-stretch: 66%; line-height: 1.05; white-space: nowrap; }
-.facts b small { font-size: .46em; font-weight: 800; font-stretch: 100%; letter-spacing: .04em; text-transform: uppercase; }
+.facts b small { font-size: .54em; font-weight: 800; font-stretch: 100%; letter-spacing: .04em; text-transform: uppercase; }
 .facts .f-price { background: var(--k); color: var(--y); border-left: 0; }
 .facts .f-price + div { border-left: 0; }
 .gift-page .facts-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -282,11 +282,6 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 @media (max-width: 480px) { .services { grid-template-columns: minmax(0, 1fr); } }
 
 /* 12. Photo d'ambiance pleine largeur */
-.crowd { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(360px, 52vw, 640px); overflow: hidden; background: var(--k); color: #fff; }
-.crowd img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-.crowd::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #15120a00 30%, #15120ab3 72%, #15120af2 100%); }
-.crowd p { margin: 0; padding: clamp(28px, 5vw, 64px) 0; font-size: clamp(36px, 6.4vw, 92px); font-weight: 900; font-stretch: 64%; line-height: .92; text-transform: uppercase; text-wrap: balance; }
-.crowd p::before { content: ""; display: block; width: 56px; height: 5px; margin-bottom: 20px; background: var(--y); border-radius: 3px; }
 
 /* 13. Bloc cadeau */
 .gift-band { padding: var(--pad) 0; overflow: hidden; background: var(--k) radial-gradient(circle at 25% 50%, #e8a80c40, transparent 45%); color: var(--on-k); }

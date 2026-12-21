@@ -62,7 +62,8 @@
       links.forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + en.target.id));
     }
   }, { rootMargin: "-45% 0px -50% 0px" });
-  links.forEach((a) => { const s = document.querySelector(a.hash); if (s) spy.observe(s); });
+  // Toutes les sections sont suivies : dans une section sans entrée de menu, aucun lien ne reste allumé
+  if (links.length) document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
 
   // Bouton d'inscription flottant (mobile), masqué en haut de page et sur la section inscription
   const cta = $(".sticky-cta");
@@ -99,7 +100,7 @@
 
   // Apparition douce des blocs au défilement
   document.documentElement.classList.add("js");
-  const blocks = document.querySelectorAll(".band h2, .intro, .offer, .day, .price, .services > div, .rule, .flow, .logo, .main-sponsor, .join, .qa, .gift-band-grid > *, .volunteer, .route, .stats, .member, .faq-head, .crowd p, .coords, .foot-top");
+  const blocks = document.querySelectorAll(".band h2, .intro, .offer, .day, .price, .services > div, .rule, .flow, .logo, .main-sponsor, .join, .qa, .gift-band-grid > *, .volunteer, .route, .stats, .member, .faq-head, .coords, .foot-top");
   const rev = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); }
   }, { rootMargin: "0px 0px -8% 0px" });

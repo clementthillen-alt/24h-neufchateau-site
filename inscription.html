@@ -352,7 +352,7 @@
     o.Tableur = d.coureurs.map((c, k) => [d.reference, d.formule, d.equipe, k + 1, c.prenom, c.nom, c.naissance, c.sexe, c.email, c.tel, c.taille, c.rue, c.cp, c.localite, c.pays, d.tarif, d.bon || d.montant].map((v) => csv(String(v))).join(";")).join("\n");
     return o;
   };
-  const showDone = (d, byMail, direct) => {
+  const showDone = (d, byMail, direct, checked) => {
     // direct = page de paiement créée pour cette inscription (validation automatique). Sinon, article de la boutique.
     const pay = direct || (ebOver ? FULL : EARLY)[formule()], hasPay = !d.bon && /^https:\/\/[a-z0-9.-]+\//i.test(pay);
     const who = d.gift ? "" : "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". ";
@@ -368,7 +368,7 @@
       $("bonLink").href = "cadeau.html?" + new URLSearchParams({ code: d.reference, pour: d.pour, de: d.acheteur.prenom, formule: d.formule }) + "#carte";
     } else if (d.bon) {
       $("doneTitle").textContent = "Inscription enregistrée";
-      $("doneText").textContent = mail + who + "Ton dossard est payé par le bon cadeau " + d.bon + " : tu n'as rien à régler. On vérifie le code et on te confirme ta place.";
+      $("doneText").textContent = mail + who + "Ton dossard est payé par le bon cadeau " + d.bon + " : tu n'as rien à régler. " + (checked ? "Le code est validé, ta place est réservée." : "On vérifie le code et on te confirme ta place.");
     } else {
       $("doneTitle").textContent = byMail ? (hasPay ? "Envoie l'e-mail, puis paie" : "Plus qu'à envoyer l'e-mail") : hasPay ? "Dernière étape : le paiement" : "Inscription enregistrée";
       $("doneText").textContent = mail + who + (hasPay
@@ -402,11 +402,12 @@
         new Promise((r) => setTimeout(() => r({}), 15000)) ]) : Promise.resolve({});
       const tab = await sheet;
       if (tab.error === "BON") { btn.disabled = false; btn.textContent = label; return fail("Ce code cadeau n'est pas valable : il est inconnu, pas encore payé ou déjà utilisé. Vérifie-le sur ton bon, ou écris-nous à " + MAIL + "."); }
-      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mailData(d)) });
-      const out = await res.json();
-      if (!res.ok || !out.success) throw new Error(out.message);
+      // L'e-mail de secours ne bloque pas une inscription déjà enregistrée dans le tableau (quota du service, panne).
+      const mailOk = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(mailData(d)) })
+        .then(async (r) => r.ok && (await r.json()).success === true).catch(() => false);
+      if (!tab.ok && !mailOk) throw new Error("envoi");
       sent = true; clearTimeout(t); store.clear();
-      showDone(d, false, /^https:\/\/[a-z0-9.-]*sumup\.com\//.test(tab.pay || "") ? tab.pay : "");
+      showDone(d, false, /^https:\/\/([a-z0-9-]+\.)*sumup\.com\//.test(tab.pay || "") ? tab.pay : "", tab.ok === true);
     } catch {
       fail("L'envoi n'a pas abouti. Vérifie ta connexion et réessaie. Si ça bloque encore, écris-nous à " + MAIL + ".");
     }
