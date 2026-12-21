@@ -456,6 +456,61 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .pay-note { max-width: 70ch; }
 .rule a { text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
+/* Formulaire d'inscription */
+.reg-form { display: grid; gap: clamp(36px, 5vw, 60px); }
+.reg-step { min-width: 0; margin: 0; padding: 0; border: 0; }
+.reg-step > legend { display: flex; align-items: center; gap: 14px; padding: 0; margin-bottom: 22px; font-size: clamp(30px, 3.6vw, 46px); font-stretch: 66%; font-weight: 900; text-transform: uppercase; line-height: 1; }
+.reg-step .num { display: grid; place-items: center; flex: none; width: 40px; height: 40px; background: var(--y); color: var(--k); border-radius: 50%; font-size: 20px; font-stretch: 100%; }
+.reg-hint { margin: -8px 0 20px; max-width: 70ch; color: var(--mute); }
+.reg-hint:empty { display: none; }
+.formulas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.formula { position: relative; display: grid; gap: 2px; padding: 22px 20px; background: var(--card); border: 2px solid var(--line); border-radius: var(--r); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.formula:hover { border-color: var(--y); }
+.formula input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.formula:has(input:checked) { background: var(--k); border-color: var(--k); color: var(--on-k); box-shadow: var(--shadow); }
+.formula:has(input:focus-visible) { outline: 3px solid var(--y); outline-offset: 3px; }
+.f-name { font-size: clamp(24px, 2.4vw, 32px); font-stretch: 66%; font-weight: 900; text-transform: uppercase; line-height: 1; }
+.f-tag { color: var(--yt); font-size: 14px; font-weight: 800; }
+.formula:has(input:checked) .f-tag { color: var(--y); }
+.f-price { margin-top: 10px; font-size: 26px; font-weight: 900; line-height: 1; }
+.field { display: grid; gap: 6px; align-content: end; min-width: 0; }
+.field label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.field input, .field select, .reg-done textarea { width: 100%; min-height: 52px; padding: 13px 14px; background: var(--card); color: var(--ink); border: 2px solid var(--line); border-radius: var(--r-s); font: inherit; font-size: 16px; transition: border-color .15s; }
+.field input:focus, .field select:focus, .reg-done textarea:focus { outline: none; border-color: var(--y); }
+.field input:user-invalid, .field select:user-invalid { border-color: #c0392b; }
+.field select { height: 52px; }
+.team-field { max-width: 460px; margin-top: 20px; }
+.rider { min-width: 0; margin: 0 0 16px; padding: 22px 22px 24px; background: var(--bg2); border: 2px solid transparent; border-radius: var(--r-l); transition: border-color .2s; }
+.rider.ok { border-color: var(--y); }
+.rider-head { float: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; width: 100%; padding: 0; margin-bottom: 16px; }
+.rider-n { font-size: 24px; font-stretch: 66%; font-weight: 900; text-transform: uppercase; line-height: 1; }
+.rider-name { color: var(--mute); font-weight: 600; overflow-wrap: anywhere; }
+.rider-ok { display: none; margin-left: auto; align-self: center; width: 26px; height: 26px; background: var(--y); border-radius: 50%; position: relative; }
+.rider-ok::after { content: ""; position: absolute; left: 7px; top: 8px; width: 11px; height: 6px; border-left: 3px solid var(--k); border-bottom: 3px solid var(--k); transform: rotate(-45deg); }
+.rider.ok .rider-ok { display: block; }
+.rider-grid { clear: both; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c9 { grid-column: span 9; }
+.minor { margin: 14px 0 0; padding: 10px 14px; background: var(--card); border-left: 4px solid var(--y); border-radius: 6px; }
+.check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; max-width: 70ch; margin-bottom: 14px; cursor: pointer; }
+.check input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--y); cursor: pointer; }
+.check a { text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.reg-form:not(.is-team) .team-only { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.reg-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 24px 0 16px; padding: 22px 26px; background: var(--k); color: var(--on-k); border-radius: var(--r-l); }
+.reg-total p { display: grid; gap: 2px; margin: 0; color: #cfc8b8; }
+.reg-total b { color: #fff; font-size: clamp(34px, 4vw, 46px); font-weight: 900; line-height: 1; }
+.form-msg { margin: 0 0 16px; padding: 14px 18px; background: #c0392b; color: #fff; border-radius: var(--r-s); font-weight: 600; }
+.reg-done { max-width: 760px; outline: none; scroll-margin-top: 110px; }
+.reg-done textarea { min-height: 220px; margin-bottom: 14px; font-size: 14px; line-height: 1.5; resize: vertical; }
+@media (max-width: 860px) {
+  .formulas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rider { padding: 18px 16px 20px; }
+  .rider-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rider-grid .field { grid-column: span 2; }
+  .rider-grid .field.half { grid-column: span 1; }
+  .reg-total .btn { width: 100%; }
+}
+
 /* 22. Mouvement et impression */
 @keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @keyframes float { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-12px); } }
