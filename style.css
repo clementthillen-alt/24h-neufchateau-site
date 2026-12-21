@@ -447,6 +447,15 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .preview .small { margin: 14px 0 0; }
 @media (max-width: 860px) { .gift-grid, .maker { grid-template-columns: minmax(0, 1fr); } .preview { position: static; order: -1; } }
 
+/* Page d'inscription */
+.reg-hero .steps { margin: 0; }
+.reg-hero.thanks { min-height: 70vh; display: grid; align-items: center; }
+.notice { margin: 0 0 28px; padding: 18px 22px; background: var(--bg2); border-left: 5px solid var(--y); border-radius: var(--r-s); }
+.reg-page .offer .tag { margin-bottom: 22px; }
+.reg-page .offers { margin-bottom: 16px; }
+.pay-note { max-width: 70ch; }
+.rule a { text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
 /* 22. Mouvement et impression */
 @keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @keyframes float { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-12px); } }
