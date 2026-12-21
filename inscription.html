@@ -65,6 +65,7 @@
     <noscript><p class="notice"><b>Le formulaire a besoin de JavaScript.</b> Active-le, ou écris-nous à clement.thillen@gmail.com pour t'inscrire.</p></noscript>
 
     <form class="reg-form" id="reg" hidden>
+      <p class="reg-mode" id="mode"><a href="inscription.html" data-m="moi">Je m'inscris</a><a href="inscription.html?cadeau=1" data-m="cadeau">J'offre un dossard</a></p>
       <fieldset class="reg-step">
         <legend><span class="num">1</span>Ta formule</legend>
         <div class="formulas">
@@ -85,9 +86,21 @@
         <div id="riders"></div>
       </fieldset>
 
+      <fieldset class="reg-step" id="stepGift" hidden disabled>
+        <legend><span class="num">2</span>Toi et ton cadeau</legend>
+        <p class="reg-hint">Pas besoin de sa taille de maillot ni de son adresse : la personne remplira sa fiche elle-même, avec le code de ton bon cadeau.</p>
+        <div class="rider"><div class="rider-grid">
+          <div class="field c3 half"><label for="g_prenom">Ton prénom</label><input id="g_prenom" name="g_prenom" autocomplete="given-name" maxlength="40" required></div>
+          <div class="field c3 half"><label for="g_nom">Ton nom</label><input id="g_nom" name="g_nom" autocomplete="family-name" maxlength="40" required></div>
+          <div class="field c3"><label for="g_email">Ton e-mail</label><input id="g_email" name="g_email" type="email" autocomplete="email" maxlength="80" required></div>
+          <div class="field c3"><label for="g_pour">Pour qui ? (prénom)</label><input id="g_pour" name="g_pour" autocomplete="off" maxlength="22" required></div>
+        </div></div>
+      </fieldset>
+
       <fieldset class="reg-step" id="stepOk" hidden>
-        <legend><span class="num">3</span>Validation</legend>
-        <label class="check"><input type="checkbox" name="reglement" required><span>J'ai lu et j'accepte le <a href="index.html#reglement" target="_blank" rel="noopener">règlement des 24 Heures Vélo de Neufchâteau</a><span class="team-only">, pour moi et pour chaque coureur que j'inscris</span>.</span></label>
+        <legend><span class="num">3</span><span id="okTitle">Validation</span></legend>
+        <div class="field code-field me-only"><label for="code">Code cadeau <span>(si on t'a offert ton dossard)</span></label><input id="code" name="code" autocomplete="off" maxlength="12" placeholder="CADEAU-XXXXX"></div>
+        <label class="check me-only"><input type="checkbox" name="reglement" required><span>J'ai lu et j'accepte le <a href="index.html#reglement" target="_blank" rel="noopener">règlement des 24 Heures Vélo de Neufchâteau</a><span class="team-only">, pour moi et pour chaque coureur que j'inscris</span>.</span></label>
         <label class="check team-only"><input type="checkbox" name="accord" required disabled><span>Mes coéquipiers sont d'accord pour que je transmette leurs coordonnées à l'organisation.</span></label>
         <p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off"></label></p>
         <div class="reg-total">
@@ -95,7 +108,8 @@
           <button class="btn" type="submit" id="send">Valider mon inscription</button>
         </div>
         <p class="form-msg" id="msg" role="alert" hidden></p>
-        <p class="small pay-note">Inscription nominative, sans remboursement en cas de non-participation. Inscris-toi avant le 15 mars pour recevoir ton maillot avant la course. Tes données servent uniquement à organiser l'événement (dossards, chronométrage, maillots) et ne sont jamais revendues.</p>
+        <p class="small pay-note gift-only">Le bon cadeau garde le prix payé aujourd'hui. Il est à utiliser avant la clôture des inscriptions, le 30 avril 2027.</p>
+        <p class="small pay-note me-only">Inscription nominative, sans remboursement en cas de non-participation. Inscris-toi avant le 15 mars pour recevoir ton maillot avant la course. Tes données servent uniquement à organiser l'événement (dossards, chronométrage, maillots) et ne sont jamais revendues.</p>
       </fieldset>
     </form>
 
@@ -103,7 +117,8 @@
       <p class="kicker dark-k" id="doneKicker"></p>
       <h2 id="doneTitle"></h2>
       <p class="lead" id="doneText"></p>
-      <p id="donePay" hidden><a class="btn" id="payLink" href="#inscription" target="_blank" rel="noopener"></a></p>
+      <p class="done-code" id="doneCode" hidden></p>
+      <p class="done-actions"><a class="btn" id="payLink" href="#inscription" target="_blank" rel="noopener" hidden></a><a class="btn alt-btn" id="bonLink" href="cadeau.html#carte" hidden>Créer le bon cadeau</a></p>
       <div id="doneMail" hidden>
         <p class="small">Rien ne s'est ouvert ? Copie ce récapitulatif et envoie-le à clement.thillen@gmail.com.</p>
         <textarea id="recap" readonly rows="10" aria-label="Récapitulatif de l'inscription"></textarea>
@@ -118,7 +133,7 @@
     <p class="kicker dark-k">Bon à savoir</p>
     <h2>Avant de t'inscrire</h2>
     <div class="rules">
-      <div class="rule"><h3>C'est pour offrir ?</h3><p>Remplis les infos de la personne qui roulera et mets ton adresse e-mail pour recevoir la confirmation. Crée ensuite ton <a href="cadeau.html#carte">bon cadeau à imprimer</a>.</p></div>
+      <div class="rule"><h3>C'est pour offrir ?</h3><p>Choisis <a href="inscription.html?cadeau=1">J'offre un dossard</a> : tu paies, tu reçois un code et tu crées le bon cadeau. La personne s'inscrit ensuite elle-même avec ce code, sans rien payer.</p></div>
       <div class="rule"><h3>Il te manque des infos ?</h3><p>Il nous faut les données de chaque coureur pour valider l'inscription. Ton brouillon reste gardé sur cet appareil : reviens le terminer quand tu as tout.</p></div>
       <div class="rule"><h3>Tout est compris</h3><p>Maillot officiel Gobik, médaille finisher, massage gratuit, petit-déjeuner du dimanche, douches, camping et chronométrage.</p></div>
     </div>
@@ -168,6 +183,10 @@
   const closed = now >= new Date("2027-05-01T00:00:00+02:00").getTime();
   if (ebOver) document.documentElement.classList.add("eb-over");
   const UNIT = ebOver ? 79 : 59;
+  const params = new URLSearchParams(location.search);
+  const gift = params.has("cadeau");
+  const CODE = /^CADEAU-[A-HJ-NP-Z2-9]{5}$/;
+  const rnd = (n) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("");
   const $ = (id) => document.getElementById(id);
   const form = $("reg"), riders = $("riders");
 
@@ -222,16 +241,20 @@
   document.querySelectorAll(".f-price").forEach((b) => (b.textContent = euro(UNIT * b.dataset.n)));
   const refresh = () => {
     const f = formule(), n = COUNT[f] || 0, team = n > 1;
-    cards.forEach((c, k) => { c.hidden = c.disabled = k >= n; });
-    $("teamField").hidden = !team; $("equipe").disabled = !team;
-    form.elements.accord.disabled = !team;
-    form.classList.toggle("is-team", team);
-    $("stepRiders").hidden = $("stepOk").hidden = !n;
+    cards.forEach((c, k) => { c.hidden = c.disabled = gift || k >= n; });
+    const bon = !gift && CODE.test(form.elements.code.value);
+    $("teamField").hidden = gift || !team; $("equipe").disabled = gift || !team;
+    form.elements.accord.disabled = gift || !team;
+    form.elements.reglement.disabled = form.elements.code.disabled = gift;
+    form.classList.toggle("is-team", team && !gift);
+    $("stepOk").hidden = !n;
+    $("stepRiders").hidden = gift || !n;
+    $("stepGift").hidden = $("stepGift").disabled = !gift || !n;
     $("ridersTitle").textContent = team ? "Les " + n + " coureurs" : "Le coureur";
     $("ridersHint").textContent = team ? "Le coureur 1 est le responsable de l'équipe : c'est lui qui reçoit la confirmation et les infos pratiques." : "";
     cards[0].querySelector(".rider-n").textContent = team ? "Coureur 1 · responsable" : "Coureur";
-    $("totalLabel").textContent = n ? LABEL[f] + " · " + n + " × " + euro(UNIT) : "";
-    $("total").textContent = n ? euro(UNIT * n) : "";
+    $("totalLabel").textContent = !n ? "" : bon ? LABEL[f] + " · offert avec le bon " + form.elements.code.value : (gift ? "Bon cadeau · " : "") + LABEL[f] + " · " + n + " × " + euro(UNIT);
+    $("total").textContent = !n ? "" : bon ? "Déjà payé" : euro(UNIT * n);
     status();
   };
   const status = () => {
@@ -257,9 +280,28 @@
     const el = form.elements[k];
     if (el && k !== "formule" && typeof v === "string") el.value = v;
   }
-  const wanted = (new URLSearchParams(location.search).get("formule") || draft.formule || "").replace(/[^a-z0-9]/g, "");
+  const wanted = (params.get("formule") || draft.formule || "").replace(/[^a-z0-9]/g, "");
   if (COUNT[wanted]) form.elements.formule.value = wanted;
   riders.querySelectorAll("[data-date]").forEach(checkDate);
+  // Mode cadeau et code cadeau
+  form.classList.toggle("is-gift", gift);
+  document.querySelector('#mode [data-m="' + (gift ? "cadeau" : "moi") + '"]').setAttribute("aria-current", "page");
+  $("okTitle").textContent = gift ? "Paiement" : "Validation";
+  $("send").textContent = gift ? "Valider mon cadeau" : "Valider mon inscription";
+  if (gift) {
+    document.querySelector(".reg-hero h1").textContent = "Offre un dossard";
+    const li = document.querySelectorAll(".reg-hero .steps li");
+    li[0].innerHTML = "<b>Choisis la formule</b> et donne juste ton nom, ton e-mail et son prénom.";
+    li[2].innerHTML = "<b>Tu reçois un code cadeau</b> : la personne s'inscrit ensuite elle-même, sans rien payer.";
+  }
+  const codeEl = form.elements.code;
+  if (params.get("code")) codeEl.value = params.get("code");
+  const checkCode = () => {
+    codeEl.value = codeEl.value.toUpperCase().replace(/\s/g, "");
+    codeEl.setCustomValidity(!codeEl.value || CODE.test(codeEl.value) ? "" : "Le code ressemble à CADEAU-7K2PM. Vérifie-le sur ton bon cadeau.");
+  };
+  checkCode();
+  codeEl.addEventListener("input", () => { checkCode(); refresh(); });
   let t, sent = false;
   form.addEventListener("input", () => { status(); if (sent) return; clearTimeout(t); t = setTimeout(saveDraft, 400); });
   form.addEventListener("change", (e) => { if (e.target.name === "formule") { refresh(); saveDraft(); } });
@@ -271,9 +313,10 @@
   // ----- Envoi -----
   const collect = () => {
     const f = formule(), n = COUNT[f], g = (k) => (form.elements[k]?.value || "").trim();
-    const a = crypto.getRandomValues(new Uint8Array(5));
+    if (gift) return { gift: true, reference: "CADEAU-" + rnd(5), formule: LABEL[f], tarif: ebOver ? "Normal" : "Early bird", montant: UNIT * n, site_web: g("site_web"),
+      acheteur: { prenom: g("g_prenom"), nom: g("g_nom"), email: g("g_email") }, pour: g("g_pour"), coureurs: [] };
     return {
-      reference: "24H-" + [...a].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join(""),
+      reference: "24H-" + rnd(5), bon: CODE.test(g("code")) ? g("code") : "",
       formule: LABEL[f], tarif: ebOver ? "Normal" : "Early bird", montant: UNIT * n,
       equipe: n > 1 ? g("equipe") : "", reglement: "Accepté", site_web: g("site_web"),
       coureurs: Array.from({ length: n }, (_, k) => {
@@ -283,9 +326,10 @@
       }),
     };
   };
-  const recapText = (d) => [
+  const recapText = (d) => d.gift ? ["Bon cadeau 24H Vélo de Neufchâteau 2027", "Code : " + d.reference, "Formule : " + d.formule + " (" + d.tarif + ", " + euro(d.montant) + ")",
+    "Offert par : " + d.acheteur.prenom + " " + d.acheteur.nom + ", " + d.acheteur.email, "Pour : " + d.pour].join("\n") : [
     "Inscription 24H Vélo de Neufchâteau 2027", "Référence : " + d.reference,
-    "Formule : " + d.formule + " (" + d.tarif + ", " + euro(d.montant) + ")",
+    "Formule : " + d.formule + (d.bon ? " (payé avec le bon " + d.bon + ")" : " (" + d.tarif + ", " + euro(d.montant) + ")"),
     d.equipe ? "Équipe : " + d.equipe : "", "Règlement : accepté", "",
     ...d.coureurs.map((c, k) => (k + 1) + ". " + c.prenom + " " + c.nom + ", " + c.sexe + ", né(e) le " + c.naissance + ", maillot " + c.taille + "\n   " +
       c.email + (c.tel ? ", " + c.tel : "") + "\n   " + c.rue + ", " + c.cp + " " + c.localite + ", " + c.pays),
@@ -293,32 +337,42 @@
   // Ce qui part par e-mail : une ligne lisible par coureur, plus des lignes prêtes à coller dans un tableur.
   const csv = (v) => (/[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
   const mailData = (d) => {
-    const o = { access_key: KEY_MAIL, subject: "Inscription " + d.reference + " · " + d.formule + (d.equipe ? " · " + d.equipe : ""),
+    if (d.gift) return { access_key: KEY_MAIL, subject: "Bon cadeau " + d.reference + " · " + d.formule, from_name: "Inscriptions 24H Vélo", email: d.acheteur.email, botcheck: "",
+      Code_cadeau: d.reference, Formule: d.formule, Tarif: d.tarif, Montant: euro(d.montant), Offert_par: d.acheteur.prenom + " " + d.acheteur.nom + ", " + d.acheteur.email, Pour: d.pour,
+      A_faire: "Vérifier le paiement SumUp de " + euro(d.montant) + " avec ce code. Le coureur s'inscrira plus tard avec le code." };
+    const o = { access_key: KEY_MAIL, subject: "Inscription " + d.reference + " · " + d.formule + (d.equipe ? " · " + d.equipe : "") + (d.bon ? " · bon " + d.bon : ""),
       from_name: "Inscriptions 24H Vélo", email: d.coureurs[0].email, botcheck: "",
-      Reference: d.reference, Formule: d.formule, Tarif: d.tarif, Montant: euro(d.montant), Equipe: d.equipe || "(solo)",
+      Reference: d.reference, Formule: d.formule, Tarif: d.tarif, Montant: d.bon ? "Rien à payer, bon cadeau " + d.bon : euro(d.montant), Code_cadeau: d.bon || "(aucun)", Equipe: d.equipe || "(solo)",
       Reglement: "Accepté le " + new Date().toLocaleString("fr-BE") };
     d.coureurs.forEach((c, k) => { o["Coureur " + (k + 1)] = c.prenom + " " + c.nom + ", " + c.sexe + ", né(e) le " + c.naissance + ", maillot " + c.taille +
       ", " + c.email + (c.tel ? ", " + c.tel : "") + ", " + c.rue + ", " + c.cp + " " + c.localite + ", " + c.pays; });
-    o.Tableur = d.coureurs.map((c, k) => [d.reference, d.formule, d.equipe, k + 1, c.prenom, c.nom, c.naissance, c.sexe, c.email, c.tel, c.taille, c.rue, c.cp, c.localite, c.pays, d.tarif, d.montant].map((v) => csv(String(v))).join(";")).join("\n");
+    o.Tableur = d.coureurs.map((c, k) => [d.reference, d.formule, d.equipe, k + 1, c.prenom, c.nom, c.naissance, c.sexe, c.email, c.tel, c.taille, c.rue, c.cp, c.localite, c.pays, d.tarif, d.bon || d.montant].map((v) => csv(String(v))).join(";")).join("\n");
     return o;
   };
   const showDone = (d, byMail) => {
-    const pay = (ebOver ? FULL : EARLY)[formule()], hasPay = /^https:\/\/[a-z0-9.-]+\//i.test(pay);
-    $("doneKicker").textContent = "Référence " + d.reference;
-    if (byMail) {
-      $("doneTitle").textContent = hasPay ? "Envoie l'e-mail, puis paie" : "Plus qu'à envoyer l'e-mail";
-      $("doneText").textContent = "Ton inscription est prête dans ta messagerie : envoie l'e-mail tel quel. " + (hasPay
-        ? "Règle ensuite ton inscription ci-dessous, en indiquant ta référence " + d.reference + " dans le message au commerçant. Elle est validée dès réception du paiement."
-        : "On te répond avec le lien de paiement.");
-      $("recap").value = recapText(d);
+    const pay = (ebOver ? FULL : EARLY)[formule()], hasPay = !d.bon && /^https:\/\/[a-z0-9.-]+\//i.test(pay);
+    const who = d.gift ? "" : "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". ";
+    const mail = byMail ? "Ton " + (d.gift ? "bon" : "inscription") + " est prêt" + (d.gift ? "" : "e") + " dans ta messagerie : envoie l'e-mail tel quel. " : "";
+    $("doneKicker").textContent = (d.gift ? "Bon cadeau pour " + d.pour : "Référence " + d.reference);
+    $("doneCode").textContent = d.reference; $("doneCode").hidden = !d.gift;
+    if (d.gift) {
+      $("doneTitle").textContent = "Ton code cadeau";
+      $("doneText").textContent = mail + (hasPay
+        ? "Note bien ce code. Paie maintenant en l'indiquant dans le message au commerçant, puis crée le bon cadeau : le code y est déjà inscrit. " + d.pour + " l'utilisera pour s'inscrire avant le 30 avril."
+        : "Note bien ce code. On t'envoie le lien de paiement par e-mail. Tu peux déjà créer le bon cadeau : le code y est inscrit.");
+      $("bonLink").href = "cadeau.html?" + new URLSearchParams({ code: d.reference, pour: d.pour, de: d.acheteur.prenom, formule: d.formule }) + "#carte";
+    } else if (d.bon) {
+      $("doneTitle").textContent = "Inscription enregistrée";
+      $("doneText").textContent = mail + who + "Ton dossard est payé par le bon cadeau " + d.bon + " : tu n'as rien à régler. On vérifie le code et on te confirme ta place.";
     } else {
-      $("doneTitle").textContent = hasPay ? "Dernière étape : le paiement" : "Inscription enregistrée";
-      $("doneText").textContent = hasPay
-        ? "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". Ton inscription est validée dès réception du paiement. Indique ta référence " + d.reference + " dans le message au commerçant."
-        : "C'est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l'équipe " + d.equipe : "") + ". On t'envoie le lien de paiement par e-mail. Garde ta référence.";
+      $("doneTitle").textContent = byMail ? (hasPay ? "Envoie l'e-mail, puis paie" : "Plus qu'à envoyer l'e-mail") : hasPay ? "Dernière étape : le paiement" : "Inscription enregistrée";
+      $("doneText").textContent = mail + who + (hasPay
+        ? "Ton inscription est validée dès réception du paiement. Indique ta référence " + d.reference + " dans le message au commerçant."
+        : "On t'envoie le lien de paiement par e-mail. Garde ta référence.");
     }
+    if (byMail) $("recap").value = recapText(d);
     $("doneMail").hidden = !byMail;
-    $("donePay").hidden = !hasPay;
+    $("payLink").hidden = !hasPay; $("bonLink").hidden = !d.gift;
     if (hasPay) { $("payLink").href = pay; $("payLink").textContent = "Payer " + euro(d.montant); }
     form.hidden = true; $("done").hidden = false; $("done").focus(); $("done").scrollIntoView({ block: "start" });
   };
@@ -329,7 +383,7 @@
     const d = collect();
     if (d.site_web) return;
     if (!KEY_MAIL) {
-      location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Inscription 24H Vélo 2027 : " + d.formule + " (" + d.reference + ")") + "&body=" + encodeURIComponent(recapText(d));
+      location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent((d.gift ? "Bon cadeau" : "Inscription") + " 24H Vélo 2027 : " + d.formule + " (" + d.reference + ")") + "&body=" + encodeURIComponent(recapText(d));
       return showDone(d, true);
     }
     const btn = $("send"), label = btn.textContent;

@@ -39,7 +39,7 @@
       <a href="cadeau.html" aria-current="page">Offrir</a>
       <a href="en.html" lang="en" hreflang="en">EN</a>
     </nav>
-    <a class="btn sm" href="inscription.html">S'inscrire · <span class="eb">59 €</span><span class="post">79 €</span></a>
+    <a class="btn sm" href="inscription.html?cadeau=1">S'inscrire · <span class="eb">59 €</span><span class="post">79 €</span></a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
   </div>
 </header>
@@ -52,15 +52,15 @@
       <h1>Un dossard sous le sapin</h1>
       <p class="lead">Cette année, offre 24 heures de vélo, de nuit blanche et de fête à Neufchâteau. Un cadeau qui se roule, en solo ou en équipe, le week-end de la Pentecôte 2027.</p>
       <ol class="steps">
-        <li><b>Réserve son dossard</b> en ligne : <span class="eb">59 € en early bird jusqu'au 7 mars (ensuite 79 €).</span><span class="post">79 € par dossard.</span></li>
-        <li><b>Crée son bon cadeau</b> en forme de dossard : imprime-le ou envoie-le en image.</li>
-        <li><b>Glisse-le sous le sapin.</b> Il ne reste plus qu'à s'entraîner.</li>
+        <li><b>Paie son dossard</b> en ligne et reçois ton code cadeau : <span class="eb">59 € en early bird jusqu'au 7 mars (ensuite 79 €).</span><span class="post">79 € par dossard.</span></li>
+        <li><b>Crée son bon cadeau</b> en forme de dossard, avec le code : imprime-le ou envoie-le en image.</li>
+        <li><b>Glisse-le sous le sapin.</b> La personne s'inscrit ensuite elle-même avec le code, sans rien payer.</li>
       </ol>
       <div class="cta">
-        <a class="btn" href="inscription.html">Offrir un dossard</a>
+        <a class="btn" href="inscription.html?cadeau=1">Offrir un dossard</a>
         <a class="btn ghost" href="#carte">Créer le bon cadeau</a>
       </div>
-      <p class="small">Pour l'inscrire, prépare son nom, sa date de naissance, son adresse et sa taille de maillot.</p>
+      <p class="small">Pas besoin de sa taille de maillot ni de son adresse : tu donnes juste ton nom, ton e-mail et son prénom.</p>
     </div>
     <div class="card-stage" aria-hidden="true">
       <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
@@ -93,6 +93,8 @@
       <input id="gTo" name="gTo" maxlength="22" placeholder="Prénom de la personne">
       <label for="gFrom">De la part de</label>
       <input id="gFrom" name="gFrom" maxlength="28" placeholder="Ton prénom">
+      <label for="gCode">Code cadeau</label>
+      <input id="gCode" name="gCode" maxlength="12" placeholder="Reçu après le paiement, ex. CADEAU-7K2PM">
       <label for="gFormula">Formule</label>
       <select id="gFormula" name="gFormula">
         <option>Solo</option>
@@ -124,7 +126,7 @@
           <p class="bib-msg" id="cMsg">Prépare tes jambes, on roule ensemble à la Pentecôte !</p>
         </div>
         <div class="bib-foot">
-          <p><b>15 au 17 mai 2027 · Neufchâteau</b><br>De la part de <span id="cFrom">…</span><br>24hneufchateau.be</p>
+          <p><b>15 au 17 mai 2027 · Neufchâteau</b><br>De la part de <span id="cFrom">…</span><br><span id="cCode">24hneufchateau.be</span></p>
           <img src="img/qr-site.svg" alt="QR code vers le site des 24 Heures Vélo" width="80" height="80">
         </div>
       </div>
@@ -150,7 +152,7 @@
 <footer class="foot">
   <div class="wrap foot-top">
     <p class="foot-cta">Un cadeau qui se roule.</p>
-    <a class="btn" href="inscription.html">Offrir un dossard · <span class="eb">59 €</span><span class="post">79 €</span></a>
+    <a class="btn" href="inscription.html?cadeau=1">Offrir un dossard · <span class="eb">59 €</span><span class="post">79 €</span></a>
   </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
@@ -177,7 +179,13 @@
     $("cFrom").textContent = val("gFrom");
     $("cFormula").textContent = $("gFormula").value;
     $("cMsg").textContent = val("gMsg");
+    $("cCode").textContent = codeLine();
   };
+  const codeLine = () => { const c = $("gCode").value.trim().toUpperCase(); return c ? "Code " + c + " · à utiliser sur 24hneufchateau.be" : "24hneufchateau.be"; };
+  // Arrivée depuis l'achat du cadeau : code, prénoms et formule déjà remplis
+  const q = new URLSearchParams(location.search);
+  for (const [k, id] of [["code", "gCode"], ["pour", "gTo"], ["de", "gFrom"]]) if (q.get(k)) $(id).value = q.get(k).slice(0, $(id).maxLength);
+  if ([...$("gFormula").options].some((o) => o.value === q.get("formule"))) $("gFormula").value = q.get("formule");
   const note = (t) => { $("gNote").textContent = t; };
   $("giftForm").addEventListener("input", draw);
   document.querySelector(".chips").addEventListener("click", (e) => {
@@ -231,7 +239,7 @@
       x.textAlign = "left";
       x.font = font(800, 52); x.fillText("15 au 17 mai 2027 · Neufchâteau", 130, H - 160);
       x.font = font(600, 42); x.fillText("De la part de " + val("gFrom"), 130, H - 100);
-      x.fillText("24hneufchateau.be", 130, H - 46);
+      x.fillText(codeLine(), 130, H - 46);
       try {
         const qr = await loadImg("img/qr-site.svg");
         x.fillStyle = P; x.fillRect(W - 320, H - 210, 190, 190); x.drawImage(qr, W - 305, H - 195, 160, 160);

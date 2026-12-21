@@ -495,6 +495,18 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .check input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--y); cursor: pointer; }
 .check a { text-decoration-color: var(--y); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .reg-form:not(.is-team) .team-only { display: none; }
+.reg-form.is-gift .me-only, .reg-form:not(.is-gift) .gift-only { display: none; }
+.reg-mode { display: inline-flex; gap: 4px; justify-self: start; margin: 0; padding: 4px; background: var(--bg2); border-radius: 999px; }
+.reg-mode a { display: grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; color: var(--ink); font-weight: 700; text-decoration: none; }
+.reg-mode a[aria-current] { background: var(--k); color: #fff; }
+.code-field { max-width: 460px; margin-bottom: 22px; }
+.code-field label span { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--mute); }
+.code-field input { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.done-code { display: inline-block; margin: 0 0 18px; padding: 10px 22px; background: var(--y); color: var(--k); border-radius: var(--r-s); font-size: clamp(30px, 6vw, 52px); font-weight: 900; letter-spacing: .06em; }
+.done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+#stepGift .rider { margin: 0; }
+.reg-form[hidden], .reg-form [hidden], .reg-done[hidden], .reg-done [hidden] { display: none !important; }
+.reg-done .lead { color: var(--ink); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .reg-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 24px 0 16px; padding: 22px 26px; background: var(--k); color: var(--on-k); border-radius: var(--r-l); }
 .reg-total p { display: grid; gap: 2px; margin: 0; color: #cfc8b8; }
