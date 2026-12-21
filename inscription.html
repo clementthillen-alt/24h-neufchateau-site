@@ -90,7 +90,7 @@
         <a class="btn" data-pay="equipe8" data-label="Équipe de 8" href="#payer">Payer <span class="eb">472 €</span><span class="post">632 €</span></a>
       </article>
     </div>
-    <p class="small pay-note">Paiement sécurisé par Stripe. Inscription nominative, sans remboursement en cas de non-participation. Inscris-toi avant le 15 mars pour recevoir ton maillot avant la course.</p>
+    <p class="small pay-note">Paiement en ligne sécurisé. Inscription nominative, sans remboursement en cas de non-participation. Inscris-toi avant le 15 mars pour recevoir ton maillot avant la course.</p>
   </div>
 </section>
 
@@ -123,8 +123,8 @@
 
 <script>
 {
-  // ===== Liens de paiement Stripe =====
-  // Colle ici les liens de paiement (https://buy.stripe.com/...), un par formule.
+  // ===== Liens de paiement (SumUp, Stripe ou autre) =====
+  // Colle ici l'adresse https de paiement de chaque formule.
   // EARLY = tarif early bird (59 € par coureur), FULL = tarif normal (79 € par coureur).
   // Tant qu'un lien est vide, le bouton propose une pré-inscription par e-mail.
   const EARLY = { solo: "", duo: "", equipe4: "", equipe8: "" };
@@ -140,7 +140,7 @@
   for (const a of document.querySelectorAll("[data-pay]")) {
     const url = links[a.dataset.pay];
     if (closed) { a.remove(); continue; }
-    if (/^https:\/\/(buy|checkout)\.stripe\.com\//.test(url)) { a.href = url; continue; }
+    if (/^https:\/\/[a-z0-9.-]+\//i.test(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener"; continue; }
     missing = true;
     a.textContent = "Me pré-inscrire";
     a.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Pré-inscription 24H Vélo 2027 : " + a.dataset.label) +
