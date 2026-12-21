@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://24hneufchateau.be/sitemap.xml
