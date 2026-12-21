@@ -20,9 +20,9 @@
 <section class="gift-hero reg-hero thanks">
   <div class="wrap gift-grid">
     <div>
-      <p class="kicker">Paiement reçu</p>
-      <h1>Merci, ton dossard est réservé</h1>
-      <p class="lead">Rendez-vous du 15 au 17 mai 2027 à Neufchâteau. Tu reçois ta confirmation de paiement par e-mail.</p>
+      <p class="kicker" id="mKicker">Paiement reçu</p>
+      <h1 id="mTitle">Merci, ton dossard est réservé</h1>
+      <p class="lead" id="mLead">Rendez-vous du 15 au 17 mai 2027 à Neufchâteau. Tu reçois ta confirmation de paiement par e-mail.</p>
       <div class="cta">
         <a class="btn" href="cadeau.html#carte">Créer un bon cadeau</a>
         <a class="btn ghost" href="index.html">Retour au site</a>
@@ -36,5 +36,28 @@
   </div>
 </section>
 </main>
+<script>
+// Retour de la page de paiement SumUp : merci.html?ref=24H-XXXXX. On demande au tableau des inscriptions si le paiement est arrivé.
+{
+  const ref = new URLSearchParams(location.search).get("ref") || "";
+  if (/^(24H|CADEAU)-[A-Z0-9]{5}$/.test(ref)) {
+    const $ = (id) => document.getElementById(id), gift = ref.startsWith("CADEAU");
+    const set = (k, t, l) => { $("mKicker").textContent = k; $("mTitle").textContent = t; $("mLead").textContent = l; };
+    set("Référence " + ref, "On vérifie ton paiement…", "Quelques secondes, ne ferme pas la page.");
+    let n = 0;
+    const check = async () => {
+      n++;
+      try {
+        const r = await (await fetch("https://script.google.com/macros/s/AKfycbzuPSlu148VIybg6ujejLXFHf-YKIyj_6yj1kjERiXa3_bq7HvahgRWCm9CftSfGnJ-Gg/exec?ref=" + ref)).json();
+        if (r.paye) return set((gift ? "Code " : "Référence ") + ref, gift ? "Merci, ton bon cadeau est valable" : "Merci, ton inscription est validée",
+          gift ? "Le paiement est reçu. Le code " + ref + " peut être utilisé pour s'inscrire jusqu'au 30 avril 2027." : "Le paiement est reçu. Rendez-vous du 15 au 17 mai 2027 à Neufchâteau.");
+      } catch {}
+      if (n < 6) return setTimeout(check, 4000);
+      set("Référence " + ref, "Paiement pas encore confirmé", "Si tu as payé, pas d'inquiétude : la confirmation peut prendre un moment et ton inscription sera validée automatiquement. Si le paiement n'a pas abouti, recommence ton inscription ou écris-nous avec ta référence " + ref + ".");
+    };
+    check();
+  }
+}
+</script>
 </body>
 </html>
