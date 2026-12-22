@@ -363,10 +363,8 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 960px; }
 .member { margin: 0; }
 .portrait { aspect-ratio: 4 / 5; overflow: hidden; background: var(--k); border-radius: var(--r-l); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .4s, transform .6s; }
-.member:hover .portrait img { filter: none; transform: scale(1.04); }
-.portrait.mono { display: grid; place-items: center; background: var(--k) radial-gradient(circle at 30% 20%, #e8a80c33, transparent 60%); }
-.portrait.mono span { color: var(--y); font-size: clamp(72px, 11vw, 132px); font-weight: 900; font-stretch: 62%; line-height: 1; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: grayscale(1) contrast(1.05); transition: transform .6s; }
+.member:hover .portrait img { transform: scale(1.04); }
 .member figcaption { padding-top: 16px; border-top: 3px solid var(--y); margin-top: 16px; }
 .member b { display: block; font-size: 26px; font-weight: 900; font-stretch: 68%; text-transform: uppercase; line-height: 1.05; }
 .member figcaption span { color: var(--mute); font-size: 15px; }
@@ -374,7 +372,6 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
   .team { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .member { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
   .portrait { aspect-ratio: 1; border-radius: var(--r); }
-  .portrait.mono span { font-size: 40px; }
   .member figcaption { margin: 0; padding: 0 0 0 16px; border-top: 0; border-left: 3px solid var(--y); }
 }
 
