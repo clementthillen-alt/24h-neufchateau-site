@@ -25,11 +25,11 @@
       <h1 id="mTitle">Merci, ton dossard est réservé</h1>
       <p class="lead" id="mLead">Rendez-vous du 15 au 17 mai 2027 à Neufchâteau. Tu reçois ta confirmation de paiement par e-mail.</p>
       <div class="cta">
-        <a class="btn" href="cadeau.html#carte">Créer un bon cadeau</a>
+        <a class="btn" id="mBon" href="cadeau.html#carte">Créer un bon cadeau</a>
         <a class="btn ghost" href="index.html">Retour au site</a>
       </div>
     </div>
-    <ol class="steps">
+    <ol class="steps" id="mSteps">
       <li><b>Garde ton e-mail de confirmation</b>, c'est ta preuve d'inscription.</li>
       <li><b>Les infos pratiques</b> arrivent par e-mail après la clôture des inscriptions.</li>
       <li><b>Prépare tes jambes.</b> Départ le samedi 15 mai à 17h.</li>
@@ -44,6 +44,16 @@
   if (/^(24H|CADEAU)-[A-Z0-9]{5}$/.test(ref)) {
     const $ = (id) => document.getElementById(id), gift = ref.startsWith("CADEAU");
     const set = (k, t, l) => { $("mKicker").textContent = k; $("mTitle").textContent = t; $("mLead").textContent = l; };
+    if (gift) {
+      // Retour d'un achat cadeau : le bouton ouvre le bon avec le code (et les prénoms gardés sur cet appareil) déjà remplis
+      const p = new URLSearchParams({ code: ref });
+      try { const b = JSON.parse(localStorage.getItem("24h-bon") || "{}"); if (b.code === ref) for (const k of ["pour", "de", "formule"]) if (b[k]) p.set(k, String(b[k]).slice(0, 40)); } catch {}
+      $("mBon").href = "cadeau.html?" + p + "#carte"; $("mBon").textContent = "Créer mon bon cadeau";
+      const li = $("mSteps").children;
+      li[0].innerHTML = "<b>Crée le bon cadeau</b> : ton code y est déjà inscrit.";
+      li[1].innerHTML = "<b>Imprime-le ou envoie-le en image.</b> Son QR code ouvre l'inscription, code déjà rempli.";
+      li[2].innerHTML = "<b>La personne s'inscrit sans rien payer</b>, avant le 30 avril 2027.";
+    }
     set("Référence " + ref, "On vérifie ton paiement…", "Quelques secondes, ne ferme pas la page.");
     let n = 0;
     const check = async () => {

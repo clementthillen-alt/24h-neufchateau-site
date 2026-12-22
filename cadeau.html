@@ -60,7 +60,7 @@
         <a class="btn" href="inscription.html?cadeau=1">Offrir un dossard</a>
         <a class="btn ghost" href="#carte">Créer le bon cadeau</a>
       </div>
-      <p class="small">Pas besoin de sa taille de maillot ni de son adresse : tu donnes juste ton nom, ton e-mail et son prénom.</p>
+      <p class="small">Pas besoin de sa taille de maillot ni de son adresse : tu donnes juste ton nom, ton e-mail et son prénom. <a href="#mode-emploi">Comment marche le code cadeau ?</a></p>
     </div>
     <div class="card-stage" aria-hidden="true">
       <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
@@ -94,7 +94,8 @@
       <label for="gFrom">De la part de</label>
       <input id="gFrom" name="gFrom" maxlength="28" placeholder="Ton prénom">
       <label for="gCode">Code cadeau</label>
-      <input id="gCode" name="gCode" maxlength="12" placeholder="Reçu après le paiement, ex. CADEAU-7K2PM">
+      <input id="gCode" name="gCode" maxlength="12" placeholder="Ex. CADEAU-7K2PM" aria-describedby="gCodeHelp">
+      <p class="small field-help" id="gCodeHelp">Pas encore de code ? <a href="inscription.html?cadeau=1">Offre d'abord le dossard</a> : le code est créé tout seul et arrive ici déjà rempli.</p>
       <label for="gFormula">Formule</label>
       <select id="gFormula" name="gFormula">
         <option>Solo</option>
@@ -127,11 +128,41 @@
         </div>
         <div class="bib-foot">
           <p><b>15 au 17 mai 2027 · Neufchâteau</b><br>De la part de <span id="cFrom">…</span><br><span id="cCode">24hneufchateau.be</span></p>
-          <img src="img/qr-site.svg" alt="QR code vers le site des 24 Heures Vélo" width="80" height="80">
+          <img id="cQr" src="img/qr-site.svg" alt="QR code vers le site des 24 Heures Vélo" width="80" height="80">
         </div>
       </div>
-      <p class="small">Le QR code mène au site de l'événement.</p>
+      <p class="small" id="qrNote">Le QR code mène au site de l'événement.</p>
     </div>
+  </div>
+</section>
+
+<section id="mode-emploi" class="band dark">
+  <div class="wrap">
+    <p class="kicker">Mode d'emploi</p>
+    <h2>Le code cadeau, en deux minutes</h2>
+    <p class="intro">Le code est créé automatiquement au moment où tu offres le dossard. Rien à inventer, rien à recopier : il s'inscrit tout seul sur le bon, et le QR code du bon le remplit dans le formulaire d'inscription.</p>
+    <div class="howto">
+      <div>
+        <h3>Toi, qui offres</h3>
+        <ol class="steps">
+          <li><b>Clique sur « Offrir un dossard »</b>, choisis la formule et donne ton nom, ton e-mail et son prénom.</li>
+          <li><b>Ton code CADEAU-XXXXX s'affiche</b> aussitôt. Tu le reçois aussi par e-mail, avec le lien vers ton bon.</li>
+          <li><b>Paie par carte</b> sur la page sécurisée SumUp. Le code devient valable dès que le paiement est reçu.</li>
+          <li><b>Crée le bon cadeau</b> : le code y est déjà inscrit. Imprime-le ou envoie-le en image.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>La personne qui reçoit</h3>
+        <ol class="steps">
+          <li><b>Elle scanne le QR code du bon.</b> Le formulaire d'inscription s'ouvre avec son code et sa formule déjà remplis.</li>
+          <li><b>Elle complète sa fiche</b> : nom, adresse, taille de maillot, et celle de ses équipiers si le bon est pour une équipe.</li>
+          <li><b>Elle valide, sans rien payer.</b> Sa place est réservée. À faire avant le 30 avril 2027.</li>
+        </ol>
+        <p class="small">Sans téléphone sous la main ? Elle va sur 24hneufchateau.be, clique sur « S'inscrire » et recopie le code dans la case « Code cadeau ».</p>
+      </div>
+    </div>
+    <p class="howto-note"><b>Bon à savoir.</b> Un bon vaut pour la formule choisie à l'achat et ne sert qu'une fois. Code perdu ? Il est dans l'e-mail de confirmation.</p>
+    <p class="back"><a class="btn" href="inscription.html?cadeau=1">Offrir un dossard</a></p>
   </div>
 </section>
 
@@ -166,6 +197,7 @@
   <div class="wrap foot-legal"><p>Organisé par NCE ASBL · Rue des Hès, 6840 Neufchâteau</p></div>
 </footer>
 
+<script src="qr.js"></script>
 <script>
 {
   if (Date.now() >= new Date("2027-03-08T00:00:00+01:00").getTime()) document.documentElement.classList.add("eb-over");
@@ -180,8 +212,32 @@
     $("cFormula").textContent = $("gFormula").value;
     $("cMsg").textContent = val("gMsg");
     $("cCode").textContent = codeLine();
+    drawQr();
   };
   const codeLine = () => { const c = $("gCode").value.trim().toUpperCase(); return c ? "Code " + c + " · à utiliser sur 24hneufchateau.be" : "24hneufchateau.be"; };
+  // QR du bon : avec un code valide, il ouvre le formulaire d'inscription, code et formule déjà remplis. Sinon, le site.
+  const KEYS = { "Solo": "solo", "Duo": "duo", "Équipe de 4": "equipe4", "Équipe de 8": "equipe8" };
+  const giftCode = () => { const c = $("gCode").value.trim().toUpperCase(); return /^CADEAU-[A-Z0-9]{5}$/.test(c) ? c : ""; };
+  const qrLink = () => giftCode() ? "https://24hneufchateau.be/inscription.html?code=" + giftCode() + "&formule=" + KEYS[$("gFormula").value] : "";
+  const qrModules = (text) => { const q = qrcode(0, "M"); q.addData(text); q.make(); return q; };
+  let qrShown = null;
+  const drawQr = () => {
+    const link = qrLink();
+    if (link === qrShown) return;
+    qrShown = link;
+    let src = "img/qr-site.svg";
+    try {
+      if (link) {
+        const q = qrModules(link), n = q.getModuleCount(); let d = "";
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
+        src = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ' + (n + 4) + " " + (n + 4) + '" shape-rendering="crispEdges"><rect x="-2" y="-2" width="' + (n + 4) + '" height="' + (n + 4) + '" fill="#fffdf6"/><path fill="#15120a" d="' + d + '"/></svg>');
+      }
+    } catch (e) { qrShown = ""; }
+    $("cQr").src = src;
+    const on = src !== "img/qr-site.svg";
+    $("cQr").alt = on ? "QR code vers l'inscription, code cadeau déjà rempli" : "QR code vers le site des 24 Heures Vélo";
+    $("qrNote").textContent = on ? "Le QR code ouvre l'inscription avec le code et la formule déjà remplis." : "Le QR code mène au site de l'événement. Avec un code cadeau, il ouvrira directement l'inscription.";
+  };
   // Arrivée depuis l'achat du cadeau : code, prénoms et formule déjà remplis
   const q = new URLSearchParams(location.search);
   for (const [k, id] of [["code", "gCode"], ["pour", "gTo"], ["de", "gFrom"]]) if (q.get(k)) $(id).value = q.get(k).slice(0, $(id).maxLength);
@@ -241,8 +297,14 @@
       x.font = font(600, 42); x.fillText("De la part de " + val("gFrom"), 130, H - 100);
       x.fillText(codeLine(), 130, H - 46);
       try {
-        const qr = await loadImg("img/qr-site.svg");
-        x.fillStyle = P; x.fillRect(W - 320, H - 210, 190, 190); x.drawImage(qr, W - 305, H - 195, 160, 160);
+        x.fillStyle = P; x.fillRect(W - 320, H - 210, 190, 190);
+        const link = qrLink();
+        if (link) {
+          // Même QR que sur l'aperçu, dessiné module par module pour rester net
+          const q = qrModules(link), n = q.getModuleCount(), m = Math.floor(170 / n), o = (190 - m * n) / 2;
+          x.fillStyle = K;
+          for (let r = 0; r < n; r++) for (let c2 = 0; c2 < n; c2++) if (q.isDark(r, c2)) x.fillRect(W - 320 + o + c2 * m, H - 210 + o + r * m, m, m);
+        } else x.drawImage(await loadImg("img/qr-site.svg"), W - 305, H - 195, 160, 160);
       } catch (e) {}
       x.fillStyle = K;
       for (const [px2, py] of [[60, 60], [W - 60, 60], [60, H - 60], [W - 60, H - 60]]) {
