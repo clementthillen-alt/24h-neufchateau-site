@@ -355,6 +355,9 @@ h3 { font-size: 22px; font-stretch: 85%; font-weight: 800; }
 .join { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; margin-top: 16px; padding: 28px 36px; background: var(--k); color: var(--on-k); border-radius: var(--r-l); }
 .join p { flex: 1 1 380px; margin: 0; max-width: 68ch; color: #d8d1c1; }
 .join b { color: #fff; }
+.join-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.join-cta .btn small { padding: 3px 7px; border: 1.5px solid currentColor; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; line-height: 1; }
+@media (max-width: 520px) { .join-cta, .join-cta .btn { width: 100%; } }
 @media (max-width: 1000px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .main-sponsor { grid-template-columns: minmax(0, 1fr); padding: 24px; } .join { padding: 24px; } }
 @media (max-width: 520px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
