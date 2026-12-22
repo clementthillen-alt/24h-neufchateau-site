@@ -20,7 +20,7 @@
   const EN = document.documentElement.lang === "en";
   const T = EN
     ? { in: "Starts in", d: ["day", "days"], h: ["hour", "hours"], m: ["minute", "minutes"], live: "The race is on! Follow the live results on the giant screen and on Ultra Timing.", done: "Thank you all! See you next year." }
-    : { in: "Départ dans", d: ["jour", "jours"], h: ["heure", "heures"], m: ["minute", "minutes"], live: "La course est en cours ! Suis le classement en direct sur l'écran géant et sur Ultra Timing.", done: "Merci à tous ! Rendez-vous l'an prochain." };
+    : { in: "Départ dans", d: ["jour", "jours"], h: ["heure", "heures"], m: ["minute", "minutes"], live: "La course est en cours ! Suis le classement en direct sur l’écran géant et sur Ultra Timing.", done: "Merci à tous ! Rendez-vous l’an prochain." };
   const pl = (v, w) => w[v > 1 ? 1 : 0];
 
   // Compte à rebours

@@ -7,14 +7,15 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="Confirmation de ton inscription aux 24 Heures Vélo de Neufchâteau, du 15 au 17 mai 2027.">
 <meta name="theme-color" content="#15120a">
-<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="icon" type="image/svg+xml" href="img/icone-24h.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="img/icone-24h-96.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a href="index.html" class="brand"><img src="img/logo-96.webp" alt="" width="44" height="44"><span>24H Vélo<small>Neufchâteau</small></span></a>
+    <a href="index.html" class="brand"><img src="img/logo-24h.svg" alt="24 Heures Vélo de Neufchâteau" width="120" height="72"></a>
   </div>
 </header>
 <main>
@@ -30,7 +31,7 @@
       </div>
     </div>
     <ol class="steps" id="mSteps">
-      <li><b>Garde ton e-mail de confirmation</b>, c'est ta preuve d'inscription.</li>
+      <li><b>Garde ton e-mail de confirmation</b>, c’est ta preuve d’inscription.</li>
       <li><b>Les infos pratiques</b> arrivent par e-mail après la clôture des inscriptions.</li>
       <li><b>Prépare tes jambes.</b> Départ le samedi 15 mai à 17h.</li>
     </ol>
@@ -50,9 +51,9 @@
       try { const b = JSON.parse(localStorage.getItem("24h-bon") || "{}"); if (b.code === ref) for (const k of ["pour", "de", "formule"]) if (b[k]) p.set(k, String(b[k]).slice(0, 40)); } catch {}
       $("mBon").href = "cadeau.html?" + p + "#carte"; $("mBon").textContent = "Créer mon bon cadeau";
       const li = $("mSteps").children;
-      li[0].innerHTML = "<b>Crée le bon cadeau</b> : ton code y est déjà inscrit.";
-      li[1].innerHTML = "<b>Imprime-le ou envoie-le en image.</b> Son QR code ouvre l'inscription, code déjà rempli.";
-      li[2].innerHTML = "<b>La personne s'inscrit sans rien payer</b>, avant le 30 avril 2027.";
+      li[0].innerHTML = "<b>Crée le bon cadeau</b>&nbsp;: ton code y est déjà inscrit.";
+      li[1].innerHTML = "<b>Imprime-le ou envoie-le en image.</b> Son QR code ouvre l’inscription, code déjà rempli.";
+      li[2].innerHTML = "<b>La personne s’inscrit sans rien payer</b>, avant le 30 avril 2027.";
     }
     set("Référence " + ref, "On vérifie ton paiement…", "Quelques secondes, ne ferme pas la page.");
     let n = 0;
@@ -61,10 +62,10 @@
       try {
         const r = await (await fetch("https://script.google.com/macros/s/AKfycbzuPSlu148VIybg6ujejLXFHf-YKIyj_6yj1kjERiXa3_bq7HvahgRWCm9CftSfGnJ-Gg/exec?ref=" + ref)).json();
         if (r.paye) return set((gift ? "Code " : "Référence ") + ref, gift ? "Merci, ton bon cadeau est valable" : "Merci, ton inscription est validée",
-          gift ? "Le paiement est reçu. Le code " + ref + " peut être utilisé pour s'inscrire jusqu'au 30 avril 2027." : "Le paiement est reçu. Rendez-vous du 15 au 17 mai 2027 à Neufchâteau.");
+          gift ? "Le paiement est reçu. Le code " + ref + " peut être utilisé pour s’inscrire jusqu’au 30 avril 2027." : "Le paiement est reçu. Rendez-vous du 15 au 17 mai 2027 à Neufchâteau.");
       } catch {}
       if (n < 6) return setTimeout(check, 4000);
-      set("Référence " + ref, "Paiement pas encore confirmé", "Si tu as payé, pas d'inquiétude : la confirmation peut prendre un moment et ton inscription sera validée automatiquement. Si le paiement n'a pas abouti, recommence ton inscription ou écris-nous avec ta référence " + ref + ".");
+      set("Référence " + ref, "Paiement pas encore confirmé", "Si tu as payé, pas d’inquiétude : la confirmation peut prendre un moment et ton inscription sera validée automatiquement. Si le paiement n’a pas abouti, recommence ton inscription ou écris-nous avec ta référence " + ref + ".");
     };
     check();
   }
