@@ -113,11 +113,13 @@ h3 { font-size: 22px; font-weight: 800; }
 }
 
 /* Bandeau « sous le sapin » */
-.xmas { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 20px; background: var(--k2); color: var(--on-k); border-bottom: 1px solid var(--line-k); text-decoration: none; }
+/* Exception voulue par Clément à la règle « pas de grand aplat jaune » : il préfère ce bandeau en jaune orangé */
+.xmas { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 20px; color: var(--k); text-decoration: none;
+  background: linear-gradient(100deg, var(--y) 0 40%, #ffd76a 50%, var(--y) 60% 100%); background-size: 250% 100%; animation: shine 5s linear infinite; }
 .xmas-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.3; }
-.xmas-txt b { color: var(--y); font-size: 17px; font-weight: 800; }
-.xmas-txt > span { font-size: 15px; }
-.xmas-btn { flex: none; padding: 7px 16px; background: var(--y); color: var(--k); border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; transition: transform .15s; }
+.xmas-txt b { font-size: 17px; font-weight: 800; }
+.xmas-txt > span { font-size: 15px; font-weight: 600; }
+.xmas-btn { flex: none; padding: 7px 16px; background: var(--k); color: var(--paper); border-radius: 999px; font-size: 14px; font-weight: 800; white-space: nowrap; transition: transform .15s; }
 .xmas:hover .xmas-btn { transform: translateX(3px); }
 @media (max-width: 700px) { .xmas { justify-content: space-between; } }
 
@@ -130,7 +132,6 @@ h3 { font-size: 22px; font-weight: 800; }
 /* Date calée sur les deux bords de la colonne : corps réglé sur la largeur de l'encre (mesurée), ligne de base à 20 unités du bas */
 .poster-date { position: absolute; left: -.37cqw; bottom: -1cqw; margin: 0; font-size: 18.7cqw; font-weight: 900; font-stretch: 62%; line-height: 1; white-space: nowrap; text-transform: uppercase; }
 :lang(en) .poster-date { bottom: -.9cqw; font-size: 18.13cqw; }
-.poster-credit { position: absolute; right: 0; bottom: 17.4cqw; margin: 0; color: #fffdf699; font-size: clamp(12px, 1.9cqw, 14px); line-height: 1; }
 .hero-txt { position: relative; z-index: 1; }
 .hero h1 { margin-bottom: .22em; font-size: clamp(36px, 4.3vw, 62px); line-height: .92; }
 .by { margin-bottom: 1.3em; color: #fffdf6d9; font-size: 18px; font-weight: 700; }
@@ -524,6 +525,7 @@ h3 { font-size: 22px; font-weight: 800; }
 }
 
 /* 22. Mouvement et impression */
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @keyframes float { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-12px); } }
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
