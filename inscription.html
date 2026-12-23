@@ -70,14 +70,20 @@
       <fieldset class="reg-step">
         <legend><span class="num">1</span>Ta formule</legend>
         <div class="formulas">
-          <label class="formula"><input type="radio" name="formule" value="solo" required><span class="f-name">Solo</span><span class="f-tag">1 coureur</span><b class="f-price" data-n="1"></b></label>
+          <label class="formula"><input type="radio" name="formule" value="solo" required><span class="f-name">Solo</span><span class="f-tag">1 coureur, seul pendant 24&nbsp;h</span><b class="f-price" data-n="1"></b></label>
           <label class="formula"><input type="radio" name="formule" value="duo"><span class="f-name">Duo</span><span class="f-tag">2 coureurs</span><b class="f-price" data-n="2"></b></label>
           <label class="formula"><input type="radio" name="formule" value="equipe4"><span class="f-name">Équipe de 4</span><span class="f-tag">4 coureurs</span><b class="f-price" data-n="4"></b></label>
           <label class="formula"><input type="radio" name="formule" value="equipe8"><span class="f-name">Équipe de 8</span><span class="f-tag">8 coureurs</span><b class="f-price" data-n="8"></b></label>
+          <label class="formula formula-wait" id="waitCard"><input type="radio" name="formule" value="attente"><span class="f-name">Pas encore d’équipe&nbsp;?</span><span class="f-tag">Inscris-toi seul maintenant, tu rejoins une équipe plus tard</span><b class="f-price" data-n="1"></b></label>
         </div>
         <div class="field team-field" id="teamField" hidden>
           <label for="equipe">Nom de l’équipe</label>
           <input id="equipe" name="equipe" maxlength="40" autocomplete="off" required disabled>
+        </div>
+        <div class="field wait-field" id="waitField" hidden>
+          <p class="wait-hint"><b>Ce n’est pas la formule Solo.</b> Tu réserves et paies ta place maintenant, au tarif par coureur, et tu rouleras en équipe (duo, équipe de 4 ou de 8). Dès que ton équipe est connue, écris-nous à clement.thillen@gmail.com avec ta référence&nbsp;: on vous regroupe.</p>
+          <label for="souhait">Équipe ou coéquipiers que tu penses rejoindre <span>(facultatif)</span></label>
+          <input id="souhait" name="souhait" maxlength="60" autocomplete="off" disabled>
         </div>
       </fieldset>
 
@@ -178,8 +184,11 @@
   const MAIL = "clement.thillen@gmail.com";
   const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 
-  const COUNT = { solo: 1, duo: 2, equipe4: 4, equipe8: 8 };
-  const LABEL = { solo: "Solo", duo: "Duo", equipe4: "Équipe de 4", equipe8: "Équipe de 8" };
+  // attente = un coureur qui s'inscrit seul et rejoindra une équipe plus tard. Pour le tableau et le paiement, c'est une inscription
+  // « Solo » (même prix, un seul coureur) dont la colonne « Équipe » porte la mention WAIT : le script Google n'a pas besoin de la connaître.
+  const COUNT = { solo: 1, duo: 2, equipe4: 4, equipe8: 8, attente: 1 };
+  const WAIT = "En attente d’équipe";
+  const LABEL = { solo: "Solo", duo: "Duo", equipe4: "Équipe de 4", equipe8: "Équipe de 8", attente: "Seul, en attente d’équipe" };
   const KEY = "reg24h-2027";
   const RACE = new Date(2027, 4, 15);
   const now = Date.now();
@@ -244,7 +253,8 @@
   const euro = (n) => n + " €";
   document.querySelectorAll(".f-price").forEach((b) => (b.textContent = euro(UNIT * b.dataset.n)));
   const refresh = () => {
-    const f = formule(), n = COUNT[f] || 0, team = n > 1;
+    const f = formule(), n = COUNT[f] || 0, team = n > 1, wait = f === "attente" && !gift;
+    $("waitField").hidden = !wait; $("souhait").disabled = !wait;
     cards.forEach((c, k) => { c.hidden = c.disabled = gift || k >= n; });
     const bon = !gift && CODE.test(form.elements.code.value);
     $("teamField").hidden = gift || !team; $("equipe").disabled = gift || !team;
@@ -285,7 +295,9 @@
     if (el && k !== "formule" && typeof v === "string") el.value = v;
   }
   const wanted = (params.get("formule") || draft.formule || "").replace(/[^a-z0-9]/g, "");
-  if (COUNT[wanted]) form.elements.formule.value = wanted;
+  if (COUNT[wanted] && !(gift && wanted === "attente")) form.elements.formule.value = wanted;
+  // On n'offre pas une place « en attente d'équipe » : le bon cadeau vaut pour une formule précise
+  $("waitCard").hidden = $("waitCard").firstElementChild.disabled = gift;
   riders.querySelectorAll("[data-date]").forEach(checkDate);
   // Mode cadeau et code cadeau
   form.classList.toggle("is-gift", gift);
@@ -326,13 +338,13 @@
 
   // ----- Envoi -----
   const collect = () => {
-    const f = formule(), n = COUNT[f], g = (k) => (form.elements[k]?.value || "").trim();
+    const f = formule(), n = COUNT[f], wait = f === "attente", g = (k) => (form.elements[k]?.value || "").trim();
     if (gift) return { gift: true, reference: "CADEAU-" + rnd(5), formule: LABEL[f], tarif: ebOver ? "Normal" : "Early bird", montant: UNIT * n, site_web: g("site_web"),
       acheteur: { prenom: g("g_prenom"), nom: g("g_nom"), email: g("g_email") }, pour: g("g_pour"), coureurs: [] };
     return {
       reference: "24H-" + rnd(5), bon: CODE.test(g("code")) ? g("code") : "",
-      formule: LABEL[f], tarif: ebOver ? "Normal" : "Early bird", montant: UNIT * n,
-      equipe: n > 1 ? g("equipe") : "", reglement: "Accepté", site_web: g("site_web"),
+      formule: LABEL[wait ? "solo" : f], tarif: ebOver ? "Normal" : "Early bird", montant: UNIT * n, attente: wait,
+      equipe: n > 1 ? g("equipe") : wait ? WAIT + (g("souhait") ? " · " + g("souhait") : "") : "", reglement: "Accepté", site_web: g("site_web"),
       coureurs: Array.from({ length: n }, (_, k) => {
         const p = "r" + (k + 1) + "_";
         return { prenom: g(p + "prenom"), nom: g(p + "nom"), naissance: g(p + "naissance"), sexe: g(p + "sexe"), email: g(p + "email"),
@@ -365,8 +377,9 @@
   };
   const showDone = (d, byMail, direct, checked) => {
     // direct = page de paiement créée pour cette inscription (validation automatique). Sinon, article de la boutique.
-    const pay = direct || (ebOver ? FULL : EARLY)[formule()], hasPay = !d.bon && /^https:\/\/[a-z0-9.-]+\//i.test(pay);
-    const who = d.gift ? "" : "C’est noté pour " + d.coureurs[0].prenom + (d.equipe ? " et l’équipe " + d.equipe : "") + ". ";
+    const pay = direct || (ebOver ? FULL : EARLY)[formule() === "attente" ? "solo" : formule()], hasPay = !d.bon && /^https:\/\/[a-z0-9.-]+\//i.test(pay);
+    const who = d.gift ? "" : "C’est noté pour " + d.coureurs[0].prenom + (d.attente ? ", en attente d’équipe" : d.equipe ? " et l’équipe " + d.equipe : "") + ". ";
+    const later = d.attente ? " Dès que ton équipe est connue, écris-nous à " + MAIL + " avec ta référence " + d.reference + " : on vous regroupe." : "";
     const mail = byMail ? "Ton " + (d.gift ? "bon" : "inscription") + " est prêt" + (d.gift ? "" : "e") + " dans ta messagerie : envoie l’e-mail tel quel. " : "";
     $("doneKicker").textContent = (d.gift ? "Bon cadeau pour " + d.pour : "Référence " + d.reference);
     $("doneCode").textContent = d.reference; $("doneCode").hidden = !d.gift;
@@ -381,13 +394,13 @@
       try { localStorage.setItem("24h-bon", JSON.stringify({ code: d.reference, pour: d.pour, de: d.acheteur.prenom, formule: d.formule })); } catch {}
     } else if (d.bon) {
       $("doneTitle").textContent = "Inscription enregistrée";
-      $("doneText").textContent = mail + who + "Ton dossard est payé par le bon cadeau " + d.bon + " : tu n’as rien à régler. " + (checked ? "Le code est validé, ta place est réservée." : "On vérifie le code et on te confirme ta place.");
+      $("doneText").textContent = mail + who + "Ton dossard est payé par le bon cadeau " + d.bon + " : tu n’as rien à régler. " + (checked ? "Le code est validé, ta place est réservée." : "On vérifie le code et on te confirme ta place.") + later;
     } else {
       $("doneTitle").textContent = byMail ? (hasPay ? "Envoie l’e-mail, puis paie" : "Plus qu’à envoyer l’e-mail") : hasPay ? "Dernière étape : le paiement" : "Inscription enregistrée";
       $("doneText").textContent = mail + who + (hasPay
         ? (direct ? "Ton inscription est validée automatiquement dès que le paiement est reçu. La page de paiement reste ouverte 30 minutes."
           : "Ton inscription est validée dès réception du paiement. Indique ta référence " + d.reference + " dans le message au commerçant.")
-        : "On t’envoie le lien de paiement par e-mail. Garde ta référence.");
+        : "On t’envoie le lien de paiement par e-mail. Garde ta référence.") + later;
     }
     if (byMail) $("recap").value = recapText(d);
     $("doneMail").hidden = !byMail;
